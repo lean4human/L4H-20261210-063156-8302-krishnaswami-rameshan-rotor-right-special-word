@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-063156-8302-krishnaswami-rameshan-rotor-right-special-word",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\sigma>1$ be irrational. The ray $y=\\sigma x$ from the origin gives a cutting sequence $s_1,s_2,\\ldots$ by recording $1$ at each horizontal grid-line crossing and $3$ at each vertical grid-line crossing after the initial point. Equivalently, for each $m\\geq 1$, set $s_m=3$ if and only if $m=\\lfloor k\\sigma\\rfloor+k$ for some integer $k\\geq 1$, and set $s_m=1$ otherwise. Define the one-sided rotor coincidence sequence $R$ by\n$$\nR_0=0,\\qquad R_{2j-1}=2,\\qquad R_{2j}=s_j\\quad(j\\geq1).\n$$\n\nA finite word $w$ of natural-number symbols is a factor of $R$ if $w_t=R_{i+t}$ for some $i\\in\\mathbb{N}$ and every $0\\leq t<|w|$. It is right-special if there are distinct symbols $a,b$ such that both $wa$ and $wb$ are factors.\n\nThe conjecture asserts that for every such $\\sigma$, every integer $n\\geq2$, and every word $w$ of length $n-1$,\n$$\nw\\text{ is right-special in }R\n\\quad\\Longleftrightarrow\\quad\nw=\\operatorname{rev}(R_1R_2\\cdots R_{n-1}),\n$$\nwhere $\\operatorname{rev}$ reverses the order of the symbols. This is the length-$n$ prefix beginning with $0$, with that initial $0$ removed and the remaining symbols read backwards.",
+          "title": "Krishnaswami–Rameshan right-special word conjecture for three-rotor coincidence sequences",
+          "value": "The conjecture identifies the unique factor of each positive length that has two distinct right extensions from the initial prefix of the rotor sequence."
+        },
+        "zh": {
+          "statement": "设 $\\sigma>1$ 为无理数。从原点出发的射线 $y=\\sigma x$ 在离开原点后每穿过一条水平整数网格线就记下 $1$，每穿过一条竖直整数网格线就记下 $3$，得到切割序列 $s_1,s_2,\\ldots$。等价地，对每个 $m\\geq1$，若存在整数 $k\\geq1$ 使 $m=\\lfloor k\\sigma\\rfloor+k$，就令 $s_m=3$，否则令 $s_m=1$。定义单侧转子重合序列 $R$ 为\n$$\nR_0=0,\\qquad R_{2j-1}=2,\\qquad R_{2j}=s_j\\quad(j\\geq1).\n$$\n\n若存在 $i\\in\\mathbb{N}$，使得对每个 $0\\leq t<|w|$ 都有 $w_t=R_{i+t}$，则称由自然数符号组成的有限词 $w$ 是 $R$ 的因子。若存在两个不同的符号 $a,b$，使得 $wa$ 和 $wb$ 都是因子，则称 $w$ 为右特殊词。\n\n猜想断言，对每个这样的 $\\sigma$、每个整数 $n\\geq2$，以及每个长度为 $n-1$ 的词 $w$，都有\n$$\nw\\text{ 是 }R\\text{ 的右特殊词}\n\\quad\\Longleftrightarrow\\quad\nw=\\operatorname{rev}(R_1R_2\\cdots R_{n-1}),\n$$\n其中 $\\operatorname{rev}$ 表示将符号倒序排列。右式即从以 $0$ 开头的长度为 $n$ 的前缀中删去开头的 $0$，再将剩余符号倒序读出。",
+          "title": "Krishnaswami–Rameshan 三转子重合序列的右特殊词猜想",
+          "value": "该猜想用转子序列的起始前缀，刻画每个正长度唯一具有两个不同右延拓的因子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Govind S. Krishnaswami",
+          "Anirudh Rameshan"
+        ],
+        "locator": "§5.3.1, “Conjecture on right-special word”, pp. 17–18, also Table 4 on p. 18. The slope and initial point are specified at the start of §5.3, p. 17. The cutting-sequence encoding is in §5.3.4, p. 21. §7, question (1), p. 24, restates the problem.",
+        "path": "README.md",
+        "prior_credit": "Krishnaswami and Rameshan pose the identification conjecture in §5.3.1 of v1. TrureTuring provides a Lean proof of the full characterization for the origin-based coding with irrational slope greater than one in D5.S1.Words.Mechanical.RotorCoincidenceRightSpecial.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "9b8d9eec4de1134c8787558509ac31cf3abba441",
+        "sha256": "5ab1e122b463780702ec11a45b29a15e89b5be924e7a9f997d4a9f0593a2d721"
+      },
+      "state": "preparing",
+      "target_digest": "5932f342a8886264d4b01a2af231750de33cf5ce58429d3f358e0f27bd8e9bcd"
+    }
+  }
 }
