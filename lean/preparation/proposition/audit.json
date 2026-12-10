@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The inequality is strict. Irrationality excludes simultaneous positive grid crossings because their two integer coordinates would give a rational slope.",
+      "clause": "origin-and-slope",
+      "conclusion": "At each such slope the biconditional is evaluated for the single rotor sequence produced by the origin-based coding.",
+      "definitions": "Starting at the origin fixes the intercept of the cutting ray and thereby fixes the indexing used to construct the rotor sequence.",
+      "dependencies": "Mathlib provides the real number type, the strict order and the Irrational predicate used in the frozen signature.",
+      "hypotheses": "The start of Section 5.3 specifies an origin-based ultra-high-energy quasiperiodic trajectory and restricts the normalized slope to irrational values greater than one.",
+      "nonvacuity": "The slope square root of two is greater than one and irrational, and Table 4 uses this example.",
+      "quantifiers": "The target universally quantifies a real slope and applies the theorem to each slope satisfying the two predicates.",
+      "scope_and_credit": "The model and normalization come from Krishnaswami and Rameshan, Section 5.3, page 17, and the coding in Section 5.3.4, page 21.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The crossing count omits the origin. Only positive values of m enter the cutting sequence through positive even rotor positions.",
+      "clause": "positive-cutting-indices",
+      "conclusion": "The positive crossing is assigned 3 exactly at one of the displayed vertical indices and 1 at all other positive indices, as specified by the two branches of the Lean definition.",
+      "definitions": "At x equal to k there have been floor(k times the slope) horizontal crossings and k vertical crossings including the current one. This yields the encoded position for symbol 3.",
+      "dependencies": "The Lean expression casts the positive natural k to the reals for multiplication and then uses the natural floor and natural addition for the index.",
+      "hypotheses": "The origin fixes the first counted crossing and irrationality prevents ties. Since the slope exceeds one and k is positive, the floor is nonnegative and the Lean natural floor gives its value.",
+      "nonvacuity": "For every admissible slope the first positive crossing is horizontal, and the first vertical crossing has index floor of the slope plus one.",
+      "quantifiers": "The letter is defined for each positive cutting index m. The existence test ranges over all positive natural k, which represent the positive vertical grid lines.",
+      "scope_and_credit": "Section 5.3.4, page 21, gives the horizontal and vertical labelling. The rank calculation expresses that rule arithmetically for this origin-based ray.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The explicit zero branch separates the origin symbol from the even-index rule. At the first positive odd and even positions the entries are 2 and the first cutting letter.",
+      "clause": "rotor-separator-encoding",
+      "conclusion": "The conditional is the displayed one-sided sequence beginning with zero and then alternating 2 with successive cutting letters.",
+      "definitions": "The positive odd index 2j minus one holds separator 2, and the positive even index 2j holds the jth cutting letter.",
+      "dependencies": "The formula refers to the cutting definition and uses natural-number parity and division to recover the correct cutting index.",
+      "hypotheses": "The encoding uses the same origin-based cutting sequence throughout. Positive even m has natural quotient m divided by two at least one.",
+      "nonvacuity": "The sequence gives a value at every natural index. At the first three positions its entries are 0, 2 and 1 for every allowed slope.",
+      "quantifiers": "There is one separate clause for position zero and one pair of clauses for every positive integer j.",
+      "scope_and_credit": "The separator correspondence appears in Section 5.3.4, page 21, and Section 5.3.2, rule (4), page 19, explicitly identifies zero as unique to the start for irrational slopes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Starting at zero is allowed, so the initial prefix is a factor. A positive length makes the quantified position range include its first letter.",
+      "clause": "contiguous-factor",
+      "conclusion": "The existential occurrence predicate is precisely the factor relation invoked on the two extensions in the next clause.",
+      "definitions": "The indexed equality is a contiguous occurrence, with the same starting position in every comparison. Reversing the two sides of Lean equality yields the displayed order.",
+      "dependencies": "This predicate uses list length, bounded indexing and natural addition. Its sequence parameter supplies all occurrence values.",
+      "hypotheses": "The one-sided sequence has natural indices and every list entry is a natural-number symbol. The hypothesis t below length makes the list access valid.",
+      "nonvacuity": "Every finite prefix is an occurrence witnessed by starting index zero. Each consecutive block beginning at a natural index gives another occurrence.",
+      "quantifiers": "One natural starting position i works for every natural position t whose bound certifies an entry of the entire finite word.",
+      "scope_and_credit": "The one-sided setting is described in Section 2.3, page 7, and Section 5.3.1, page 17, defines right-specialness using subwords of the rotor sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If a nonempty factor ends in zero, one or three, its next letter has to be 2. A word ending in 2 can only extend by a positive even entry, either 1 or 3.",
+      "clause": "distinct-right-extensions",
+      "conclusion": "The two witnesses establish the source definition of right-specialness. For this encoding a branching word ends in 2 and then its only possible successors are 1 and 3.",
+      "definitions": "Appending the singleton lists places the new symbol on the right. Distinctness of the two symbols makes the extensions genuinely different.",
+      "dependencies": "The Lean predicate uses the contiguous-factor definition twice with list concatenation. The two-choice bound follows from the parity encoding.",
+      "hypotheses": "Both concatenated words must occur in the same rotor sequence as factors, so their extension letters must be values of that sequence.",
+      "nonvacuity": "At slope square root of two, Table 4 lists both 21 and 23. They witness that the one-letter word 2 is right-special.",
+      "quantifiers": "Two natural symbols are chosen existentially, and each factor predicate has its own existential starting position.",
+      "scope_and_credit": "Section 5.3.1, page 17, gives the right-special definition and identifies 1 and 3 as the two possible branching suffixes for slope greater than one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to two, the comparison is for words of length one. The index restriction avoids the empty branching word and makes natural subtraction give the ordinary difference.",
+      "clause": "positive-word-length",
+      "conclusion": "The claim applies to all words of that length, including any word that could satisfy the right-special predicate.",
+      "definitions": "The prefix has length n including its initial zero, and removing that symbol leaves n minus one entries. This length is positive throughout the stated range.",
+      "dependencies": "Natural list lengths and finite indexing ensure the candidate reverse list has the same length as the quantified word.",
+      "hypotheses": "Integers n at least two are precisely the natural n in this range. The list length constraint is a premise of the comparison.",
+      "nonvacuity": "For every admitted n the designated reversed prefix has exactly n minus one entries, supplying a word in the quantified domain.",
+      "quantifiers": "The claim quantifies every natural n at least two and every finite natural-symbol list whose length is exactly n minus one.",
+      "scope_and_credit": "Section 5.3.1, pages 17–18, uses n minus one for the branching word. Discussion (1), page 24, uses n for the branching word itself, covering the same positive lengths.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n equal to two the reversal leaves the single separator at position one. At n equal to six in Table 4 the prefix 021232 gives the branching word 23212.",
+      "clause": "reversed-prefix-biconditional",
+      "conclusion": "The forward direction identifies every right-special word with the displayed reversal. The reverse direction establishes that the reversal itself is right-special.",
+      "definitions": "Index t plus one enumerates positions 1 through n minus one before list reversal. The preceding zero is the initial coincidence symbol and occurs only at position zero.",
+      "dependencies": "The expression combines the locally defined rotor and right-special predicates with List.ofFn for finite enumeration and List.reverse for order reversal.",
+      "hypotheses": "The prefix comparison uses the origin-based coding and the positive length condition. With that coding, the unique length-n factor beginning with zero is the prefix.",
+      "nonvacuity": "The right-hand list exists at every allowed slope and length. The backward implication asserts two distinct extensions for that concrete list.",
+      "quantifiers": "With the slope and length fixed, the characterization holds for each permitted word. The finite list enumerates t from zero through n minus two.",
+      "scope_and_credit": "Krishnaswami and Rameshan state the identification in Section 5.3.1 and Table 4. The pinned TrureTuring declaration result proves the corresponding biconditional.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "42ac7e5d9b4697a6b2bc14fbe86c99fd96a24f42dc5992051da68a37322e786a",
+  "repository": "lean4human/L4H-20261210-063156-8302-krishnaswami-rameshan-rotor-right-special-word",
+  "reviewer_operation": "site-review-beFTaCcTrHcYyu2y8986vV8BcRQJIa7Z_2D1SIp3yHk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven anchored clauses cover the origin and slope, positive cutting indices, rotor separator encoding, contiguous factors, distinct right extensions, positive word lengths, and both implications of the reversed-prefix characterization. Their conjunction accounts for the entire frozen original statement and assumptions, as checked against Sections 2.3, 5.3, 5.3.1 and 5.3.4, Table 4, and Discussion (1) of arXiv:2606.25766v1. The same printed version already derives the separate complexity count in Section 5.3.4.",
+  "source_digest": "5ab1e122b463780702ec11a45b29a15e89b5be924e7a9f997d4a9f0593a2d721",
+  "target_id": "proposition"
+}
