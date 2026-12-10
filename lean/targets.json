@@ -24,6 +24,30 @@
           "value": "该猜想用转子序列的起始前缀，刻画每个正长度唯一具有两个不同右延拓的因子。"
         }
       },
+      "review": {
+        "boundary_cases": "Position zero is assigned before the parity cases. Positive odd positions are separators, while the positive even case uses a cutting index at least one. The least admitted prefix length is two, reducing the comparison list to the single symbol at position one.",
+        "correspondence": {
+          "conclusion": "For every list of length n minus one, right-specialness holds exactly when it equals the reversal of positions 1 through n minus one. The forward implication identifies any branching word. The reverse implication asserts the designated word branches.",
+          "correspondence": "Under the slope hypotheses, the kth vertical crossing has index floor(k times the slope) plus k. The separator encoding makes zero unique at index zero, so the source’s unique n-word beginning with zero is precisely the initial prefix. The length-bounded Lean list enumerates its nonzero-index entries before reversing them.",
+          "definitions": "Section 5.3.4, page 21, supplies the grid-cutting trajectory and rotor encoding. The crossing index becomes the natural-floor test. The factor and right-special predicates express contiguous occurrence and two distinct appended symbols, as in Section 5.3.1.",
+          "hypotheses": "The orbit begins at the origin in the one-sided ultra-high-energy straight-line model. Section 5.3, page 17, normalizes to real irrational slopes greater than one. Since the branching word has positive length n minus one, the prefix length parameter n is at least two.",
+          "reviewer": "site-review-beFTaCcTrHcYyu2y8986vV8BcRQJIa7Z_2D1SIp3yHk",
+          "scope": "The registration follows the origin-based normalization explicitly used in Section 5.3. The formal goal concerns the symbolic identification at every positive word length. The authors derive the distinct complexity count in Section 5.3.4 and leave the right-special identification open in Discussion (1).",
+          "source_statement": "Section 5.3.1, pages 17–18, and Table 4 identify the unique branching word with the unique prefix starting with zero, read backwards without zero. Discussion (1) restates the question using n for the length of the right-special word."
+        },
+        "dependencies": "The frozen file imports Mathlib for real irrationality, natural floor, finite indexing and list operations. Its proposition uses the four locally given definitions. The registered TrureTuring declaration supplies the separate solution at the fixed commit.",
+        "domains": "The slope is a real number. The indices, prefix length, and symbols are natural numbers. List quantification ranges over all natural-number lists of the required length, and each factor occurrence enforces the rotor alphabet through equality with the corresponding sequence entries.",
+        "evidence": {
+          "audit_sha256": "55bb26d2d5f0c091b0b7d0e5234d71d23e74954e084e2b7a1c2e9b7199f2ad75",
+          "owner_pull_request": 1,
+          "proposal_sha256": "42ac7e5d9b4697a6b2bc14fbe86c99fd96a24f42dc5992051da68a37322e786a"
+        },
+        "nonvacuity": "The slope square root of two satisfies the hypotheses and supplies the examples in Table 4. For each admitted n, the reversed list of positions 1 through n minus one has the length required by the universal quantifier.",
+        "preparer": "site-publication-9b8d9eec4de1134c8787558509ac31cf3abba441",
+        "reviewer": "site-review-beFTaCcTrHcYyu2y8986vV8BcRQJIa7Z_2D1SIp3yHk",
+        "source_sha256": "5ab1e122b463780702ec11a45b29a15e89b5be924e7a9f997d4a9f0593a2d721",
+        "target_digest": "5932f342a8886264d4b01a2af231750de33cf5ce58429d3f358e0f27bd8e9bcd"
+      },
       "source": {
         "authors": [
           "Govind S. Krishnaswami",
@@ -35,7 +59,7 @@
         "revision": "9b8d9eec4de1134c8787558509ac31cf3abba441",
         "sha256": "5ab1e122b463780702ec11a45b29a15e89b5be924e7a9f997d4a9f0593a2d721"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5932f342a8886264d4b01a2af231750de33cf5ce58429d3f358e0f27bd8e9bcd"
     }
   }
